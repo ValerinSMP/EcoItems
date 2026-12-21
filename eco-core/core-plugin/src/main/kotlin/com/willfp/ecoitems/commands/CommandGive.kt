@@ -47,7 +47,7 @@ object CommandGive : Subcommand(plugin, "give", "ecoitems.command.give", false) 
         val completions = mutableListOf<String>()
 
         if (args.isEmpty()) {
-            return EcoItems.values().map { it.id.key }
+            return Bukkit.getOnlinePlayers().map { it.name }
         }
 
         if (args.size == 1) {
